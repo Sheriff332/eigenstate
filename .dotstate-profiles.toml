@@ -35,7 +35,7 @@ synced_files = [
     ".config/zellij",
     ".local/bin/yazi-scratch-open",
     ".local/share/fonts",
-    ".local/share/icons",
+    ".local/share/icons/Bibata-Modern-Ice",
     "Pictures/wallpapers",
 ]
 

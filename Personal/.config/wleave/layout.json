@@ -4,9 +4,7 @@
     {
       "label": "lock",
       "action": [
-        {
-          "executable": "hyprlock"
-        },
+        { "executable": "hyprlock" },
         "loginctl lock-session"
       ],
       "text": "Lock",
@@ -15,28 +13,28 @@
     },
     {
       "label": "logout",
-      "action": "loginctl kill-user $USER",
+      "action": "hyprshutdown -t 'Logging out...'",
       "text": "Logout",
       "keybind": "e",
       "icon": "/usr/share/wleave/icons/logout.svg"
     },
     {
       "label": "shutdown",
-      "action": "systemctl poweroff",
+      "action": "hyprshutdown -t 'Shutting down...' --post-cmd 'systemctl poweroff'",
       "text": "Shutdown",
       "keybind": "s",
       "icon": "/usr/share/wleave/icons/shutdown.svg"
     },
     {
       "label": "suspend",
-      "action": "systemctl suspend",
+      "action": "hyprlock & sleep 1 && systemctl suspend",
       "text": "Suspend",
       "keybind": "u",
       "icon": "/usr/share/wleave/icons/suspend.svg"
     },
     {
       "label": "reboot",
-      "action": "systemctl reboot",
+      "action": "hyprshutdown -t 'Restarting...' --post-cmd 'systemctl reboot'",
       "text": "Reboot",
       "keybind": "r",
       "icon": "/usr/share/wleave/icons/reboot.svg"

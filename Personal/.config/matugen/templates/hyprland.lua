@@ -46,7 +46,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("udiskie")
     hl.exec_cmd("prime-run gsr-ui")
     hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
-    hl.exec_cmd("sudo ryzenadj --tctl-temp=84")
+    hl.exec_cmd("powertune eco")
     hl.exec_cmd("histui prune --keep 0")
 end)
 
@@ -82,8 +82,8 @@ hl.config({
     },
 
     decoration = {
-        rounding = 10,
-        rounding_power = 2,
+        --rounding = 0,
+        --rounding_power = 2,
         active_opacity = 1.0,
         inactive_opacity = 1.0,
 
@@ -204,10 +204,10 @@ end)
 hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 
 -- Move focus across the horizontal ribbon
-hl.bind("SUPER + left", hl.dsp.layout("focus l"))
-hl.bind("SUPER + right", hl.dsp.layout("focus r"))
-hl.bind("SUPER + up", hl.dsp.layout("focus u"))
-hl.bind("SUPER + down", hl.dsp.layout("focus d"))
+hl.bind(mainMod .. " + left", hl.dsp.layout("focus l"))
+hl.bind(mainMod .. " + right", hl.dsp.layout("focus r"))
+hl.bind(mainMod .. " + up", hl.dsp.layout("focus u"))
+hl.bind(mainMod .. " + down", hl.dsp.layout("focus d"))
 
 -- Switch workspaces (Kept traditional, no vertical stacking)
 for i = 1, 10 do
@@ -305,8 +305,8 @@ end)
 
 -- --- Music ---
 hl.bind(mainMod .. " + M", function()
-    if not is_open("sonora") then
-        hl.dispatch(hl.dsp.exec_cmd("sonora", {
+    if not is_open("metrolist") then
+        hl.dispatch(hl.dsp.exec_cmd("gtk-launch Metrolist", {
             workspace = "special:music"
         }))
     end
@@ -357,17 +357,15 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 
 -- Vicinae bindings
 hl.bind("ALT + Space", hl.dsp.exec_cmd("vicinae toggle"))
-hl.bind("SUPER + V", hl.dsp.exec_cmd("vicinae vicinae://launch/clipboard/history"))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("vicinae vicinae://launch/clipboard/history"))
 hl.bind("ALT + TAB", hl.dsp.exec_cmd("vicinae vicinae://launch/wm/switch-windows"))
-hl.bind("SUPER + PERIOD", hl.dsp.exec_cmd("vicinae vicinae://launch/core/search-emojis"))
-hl.bind("SUPER + W", hl.dsp.exec_cmd("vicinae vicinae://launch/@sovereign/store.vicinae.awww-switcher/wpgrid"))
+hl.bind(mainMod .. " + PERIOD", hl.dsp.exec_cmd("vicinae vicinae://launch/core/search-emojis"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("vicinae vicinae://launch/@sovereign/store.vicinae.awww-switcher/wpgrid"))
 hl.bind("ALT + E", hl.dsp.exec_cmd("vicinae vicinae://launch/files/search"))
 
--- Hyprshot
-hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only -z"))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m region -z"))
-hl.bind("CONTROL + Print", hl.dsp.exec_cmd("hyprshot -m output --clipboard-only -z"))
-hl.bind("CONTROL + SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m output -z"))
+-- Screenshots
+hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only -z")) -- plain, to clipboard
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("grim -g \"$(slurp -o)\" - | satty -f -")) -- formatting
 
 -- wleave
 hl.bind(mainMod .. " + L", function()
@@ -509,3 +507,6 @@ hl.config({
         },
     },
 })
+
+--VRR
+hl.config({ misc = { vrr = 2 } })

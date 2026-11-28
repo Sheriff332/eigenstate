@@ -45,7 +45,6 @@
             "gridTrendingItemSize": "medium",
             "maxResults": "20",
             "defaultAction": "copyFile",
-            "downloadPath": null,
             "hideFilename": false,
             "giphyLocale": "en",
             "tenorLocale": "en",
@@ -73,6 +72,7 @@
          }
       },
       "ai": {
+         "enabled": false,
          "entrypoints": {
             "chat": {
                "enabled": false
@@ -102,6 +102,7 @@
          }
       },
       "browser-extension": {
+         "enabled": false,
          "entrypoints": {
             "browse-bookmarks": {
                "enabled": false
@@ -129,8 +130,11 @@
          "preferences": {
             "monitoring": true,
             "encryption": false,
-            "eraseOnStartup": true,
-            "ignorePasswords": true
+            "eraseOnStartup": false,
+            "ignorePasswords": true,
+            "preserveTagged": true,
+            "ignoredApps": [],
+            "evictionThreshold": "604800"
          },
          "entrypoints": {
             "clear": {
@@ -194,6 +198,7 @@
          "enabled": false
       },
       "dictation": {
+         "enabled": false,
          "entrypoints": {
             "add-vocab": {
                "enabled": false
@@ -240,6 +245,7 @@
          "enabled": false
       },
       "media": {
+         "enabled": false,
          "entrypoints": {
             "next-track": {
                "enabled": false
@@ -296,6 +302,7 @@
          "enabled": false
       },
       "snippets": {
+         "enabled": false,
          "preferences": {
             "enabled": true,
             "undo": true,
@@ -319,6 +326,7 @@
          }
       },
       "theme": {
+         "enabled": false,
          "entrypoints": {
             "set": {
                "enabled": false

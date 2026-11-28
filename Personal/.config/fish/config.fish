@@ -39,62 +39,42 @@ alias cls 'clear && fastfetch'
 alias weather 'rustormy -m full -c'
 alias youtube 'youtube-tui'
 
-function toohot!
-    # 1. Kill Boost immediately
-    echo 0 | sudo tee /sys/devices/system/cpu/cpufreq/boost > /dev/null
-
-    # 2. Get the active profile
-    set -l cur (asusctl profile get | awk '/Active profile:/ {print $3}')
-
-    switch $cur
-        case Performance
-            asusctl profile set Balanced
-            asusctl profile set -a Balanced
-            asusctl profile set -b Balanced
-            # Slap tight power limits + 84C target right into Balanced mode
-            sudo ryzenadj --fast-limit=25000 --slow-limit=22000 --stapm-limit=22000 --tctl-temp=84 > /dev/null
-            swayosd-client --custom-message "Cooling Down: Balanced (Eco Cap)"
-        case Balanced
-            asusctl profile set Quiet
-            asusctl profile set -a Quiet
-            asusctl profile set -b Quiet
-            # Drop it down to an icy, silent ceiling
-            sudo ryzenadj --fast-limit=18000 --slow-limit=15000 --stapm-limit=15000 --tctl-temp=78 > /dev/null
-            swayosd-client --custom-message "Cooling Down: Quiet (Icy Mode)"
-        case Quiet
-            swayosd-client --custom-message "you're cooked lil bro (At Min)"
+function __pm --argument-names mode
+    set -l out (sudo -n /usr/local/bin/powertune $mode 2>&1)
+    or begin
+        notify-send -u critical powertune "$out"
+        return 1
+    end
+    switch $mode
+        case eco;      swayosd-client --custom-message "Icy Mode · 18W"
+        case balanced; swayosd-client --custom-message "Balanced · 25W"
+        case perf;     swayosd-client --custom-message "committed die · 30W"
     end
 end
 
-function overclock
-    # Get current active profile
-    set -l cur (asusctl profile get | awk '/Active profile:/ {print $3}')
+function __pmmode
+    string trim -- (cat /sys/firmware/acpi/platform_profile)
+end
 
-    switch $cur
-        case Quiet
-            asusctl profile set Balanced
-            asusctl profile set -a Balanced
-            asusctl profile set -b Balanced
-            # Restore mild, sustainable power maps
-            sudo ryzenadj --fast-limit=35000 --slow-limit=25000 --stapm-limit=25000 --tctl-temp=84 > /dev/null
-            swayosd-client --custom-message "Profile: Balanced"
-        case Balanced
-            # Set hardware to Performance but keep software Boost OFF
-            asusctl profile set Performance
-            asusctl profile set -a Performance
-            asusctl profile set -b Performance
-            echo 0 | sudo tee /sys/devices/system/cpu/cpufreq/boost > /dev/null
-            # Lock the temp ceiling to 84C right here so it can't cross 90s under load
-            sudo ryzenadj --fast-limit=35000 --slow-limit=30000 --stapm-limit=30000 --tctl-temp=84 > /dev/null
-            swayosd-client --custom-message "Performance: Boost OFF (84°C Cap)"
-        case Performance
-            # THE NUCLEAR OPTION
-            echo 1 | sudo tee /sys/devices/system/cpu/cpufreq/boost > /dev/null
-            # Restore stock limits so the CPU can scream if it needs to
-            sudo ryzenadj --fast-limit=65000 --slow-limit=35000 --stapm-limit=35000 --tctl-temp=95 > /dev/null
-            swayosd-client --custom-message "laptop commited die (Boost ON)"
+set -q __pmmodes; or set -g __pmmodes quiet balanced performance
+
+function __pmstep --argument-names d
+    set -l i (contains -i -- (__pmmode) $__pmmodes)
+    test -n "$i"; or set i 2
+    set -l n (math "min(max($i + $d, 1), 3)")
+    if test $n -eq $i
+        swayosd-client --custom-message "you're cooked lil bro (at limit)"
+        return 0
+    end
+    switch $__pmmodes[$n]
+        case quiet;       __pm eco
+        case balanced;    __pm balanced
+        case performance; __pm perf
     end
 end
+
+function toohot!   ; __pmstep -1 ; end
+function overclock ; __pmstep +1 ; end
 
 function diskard
     read -l -P "Empty trash? [y/N] " ans
