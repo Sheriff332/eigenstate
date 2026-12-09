@@ -182,3 +182,34 @@ sudo udevadm trigger --subsystem-match=power_supply
 ```
 
 /etc/asusd/asusd.ron: set change_platform_profile_on_battery: false and change_platform_profile_on_ac: false. It doesn't save the limits (the EC writes those regardless) but it stops the profile name itself moving under you.
+
+
+### Keep Laptop Speakers Available When Headphones Are Plugged In
+
+By default, PipeWire's ALSA card profile marks the internal `Speaker` port as unavailable whenever a 3.5mm jack is plugged in.
+
+1. *(If needed)* Ensure hardware auto-mute is disabled:
+   Open `alsamixer`, press `F6` to pick your laptop audio card (`HD-Audio Generic`), set **`Auto-Mute Mode`** to **`Disabled`**, and run `sudo alsactl store`.
+
+2. Patch PipeWire's speaker path so it ignores the headphone jack state and restart audio services:
+   ```bash
+   sudo sed -i '/\[Jack Headphone\]/,/^$/ s/state.plugged = no/state.plugged = unknown/' /usr/share/alsa-card-profile/mixer/paths/analog-output-speaker.conf
+   systemctl --user restart pipewire pipewire-pulse wireplumber
+   ```
+
+3. Persist across `alsa-card-profiles` package updates with a `pacman` hook:
+   ```bash
+   sudo mkdir -p /etc/pacman.d/hooks
+   sudo tee /etc/pacman.d/hooks/99-fix-speakers.hook > /dev/null << 'EOF'
+   [Trigger]
+   Operation = Install
+   Operation = Upgrade
+   Type = Package
+   Target = alsa-card-profiles
+
+   [Action]
+   Description = Keeping laptop speakers selectable while headphones are plugged in...
+   When = PostTransaction
+   Exec = /usr/bin/sed -i '/\[Jack Headphone\]/,/^$/ s/state.plugged = no/state.plugged = unknown/' /usr/share/alsa-card-profile/mixer/paths/analog-output-speaker.conf
+   EOF
+   ```
