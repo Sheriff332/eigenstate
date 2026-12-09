@@ -76,6 +76,10 @@ end
 function toohot!   ; __pmstep -1 ; end
 function overclock ; __pmstep +1 ; end
 
+function powertune
+    sudo -n /usr/local/bin/powertune $argv
+end
+
 function diskard
     read -l -P "Empty trash? [y/N] " ans
     if test "$ans" = "y"
@@ -91,6 +95,9 @@ alias mntwin="sudo mkdir -p ~/Network/Windows && sudo mount -t ntfs3 -o uid=(id 
 
 # Unmount Windows drive safely
 alias unmntwin="sudo umount ~/Network/Windows && rmdir ~/Network/Windows"
+
+alias mntdroid='mkdir -p ~/Network/Android && adbfs ~/Network/Android'
+alias unmntdroid='fusermount -u ~/Network/Android'
 
 alias dnd="histui dnd toggle"
 

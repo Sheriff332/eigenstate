@@ -225,7 +225,13 @@
             "autoIndexing": true,
             "excludedPaths": "",
             "paths": "/home/sheriff/",
-            "watcherPaths": ""
+            "watcherPaths": "",
+            "indexingPaths": [
+               "/home/sheriff"
+            ],
+            "excludedIndexingPaths": [
+               "/home/sheriff/Network"
+            ]
          },
          "entrypoints": {
             "rebuild-index": {

@@ -31,6 +31,8 @@ x-scheme-handler/squidservers=squidservers.desktop
 application/pdf=vivaldi-stable.desktop
 application/vnd.openxmlformats-officedocument.wordprocessingml.document=libreoffice-writer.desktop
 x-scheme-handler/texpile=texpile-desktop.desktop
+x-scheme-handler/oneclient=oneclient-url-handler.desktop
+x-scheme-handler/oneforall=oneforall-url-handler.desktop
 
 [Added Associations]
 x-scheme-handler/file=yazi.desktop;
@@ -52,4 +54,3 @@ video/quicktime=mpv.desktop;
 video/x-msvideo=mpv.desktop;
 application/pdf=vivaldi-stable.desktop;
 application/vnd.openxmlformats-officedocument.wordprocessingml.document=libreoffice-writer.desktop;
-x-scheme-handler/texpile=texpile-desktop.desktop;
