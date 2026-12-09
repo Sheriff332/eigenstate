@@ -1532,3 +1532,15 @@ name = "bpftune-git"
 manager = "pacman"
 package_name = "bpftune-git"
 binary_name = "bpftune-git"
+
+[[profiles.packages]]
+name = "speedtest++"
+manager = "pacman"
+package_name = "speedtest++"
+binary_name = "speedtest++"
+
+[[profiles.packages]]
+name = "darkly-bin"
+manager = "pacman"
+package_name = "darkly-bin"
+binary_name = "darkly-bin"
