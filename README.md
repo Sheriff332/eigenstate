@@ -180,3 +180,5 @@ sudo systemctl enable powertune-boot.service
 sudo udevadm control --reload-rules
 sudo udevadm trigger --subsystem-match=power_supply
 ```
+
+/etc/asusd/asusd.ron: set change_platform_profile_on_battery: false and change_platform_profile_on_ac: false. It doesn't save the limits (the EC writes those regardless) but it stops the profile name itself moving under you.
