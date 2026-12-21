@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+import datetime, fcntl, glob, json, os, re, sqlite3
+
+home = os.path.expanduser("~")
+db = os.path.join(home, ".local/share/lutris/pga.db")
+stats_dir = os.path.join(home, ".local/share/lutris-stats")
+hist_path = os.path.join(stats_dir, "history.json")
+os.makedirs(stats_dir, exist_ok=True)
+
+art_dirs = [
+    os.path.join(home, ".local/share/lutris/coverart"),
+    os.path.join(home, ".cache/lutris/coverart"),
+    os.path.join(home, ".local/share/lutris/banners"),
+    os.path.join(home, ".cache/lutris/banners"),
+]
+
+def find_art(slug):
+    if not slug:
+        return ""
+    for d in art_dirs:
+        for ext in (".jpg", ".png", ".webp"):
+            p = os.path.join(d, slug + ext)
+            if os.path.exists(p):
+                return "file://" + p
+    return ""
+
+def get_real_exe(cfg, slug):
+    """Finds the actual configured executable path from Lutris YAML."""
+    patterns = []
+    if cfg:
+        patterns.append(os.path.join(home, ".config/lutris/games", cfg + ".yml"))
+    if slug:
+        patterns.append(os.path.join(home, ".config/lutris/games", slug + "-*.yml"))
+        patterns.append(os.path.join(home, ".config/lutris/games", slug + ".yml"))
+
+    for pat in patterns:
+        for yml in glob.glob(pat):
+            try:
+                with open(yml, "r", errors="ignore") as f:
+                    for line in f:
+                        m = re.match(r"^\s*(?:exe|main_file):\s*(.+)$", line)
+                        if m:
+                            raw = m.group(1).strip().strip("'\"")
+                            if raw:
+                                return os.path.realpath(raw)
+            except OSError:
+                pass
+    return ""
+
+def snapshot_system_processes():
+    """Takes a snapshot of real executables, comms, and active lutris rungame IDs."""
+    exes = set()
+    comms = set()
+    active_ids = set()
+
+    for pid in os.listdir("/proc"):
+        if not pid.isdigit():
+            continue
+        # 1. Exact executable symlink
+        try:
+            target = os.readlink(f"/proc/{pid}/exe")
+            exes.add(target)
+            exes.add(os.path.basename(target).lower())
+        except OSError:
+            pass
+
+        # 2. Process comm name
+        try:
+            with open(f"/proc/{pid}/comm", "r", errors="ignore") as f:
+                c = f.read().strip().lower()
+                if c:
+                    comms.add(c)
+        except OSError:
+            pass
+
+        # 3. Lutris supervisor commandline check (exact ID match)
+        try:
+            with open(f"/proc/{pid}/cmdline", "rb") as f:
+                cmd = f.read().replace(b"\x00", b" ").decode("utf-8", "ignore")
+                m = re.search(r"lutris:rungameid/(\d+)", cmd)
+                if m:
+                    active_ids.add(int(m.group(1)))
+        except OSError:
+            pass
+
+    return exes, comms, active_ids
+
+if not os.path.exists(db):
+    print(json.dumps({"games": [], "stats": {"total_hours": 0, "today_hours": 0, "week_hours": 0, "best_session": 0, "days": [], "runners": []}}))
+    raise SystemExit(0)
+
+conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+conn.row_factory = sqlite3.Row
+rows = conn.execute("SELECT * FROM games WHERE installed = 1 ORDER BY lastplayed DESC, id ASC").fetchall()
+
+proc_exes, proc_comms, active_game_ids = snapshot_system_processes()
+games = []
+
+for r in rows:
+    gid = r["id"]
+    cfg = r["configpath"] if "configpath" in r.keys() else ""
+    slug = r["slug"] or ""
+    real_exe = get_real_exe(cfg, slug)
+
+    running = False
+    # Check 1: Exact Lutris game ID supervisor running
+    if gid in active_game_ids:
+        running = True
+    # Check 2: Exact binary running
+    elif real_exe:
+        base = os.path.basename(real_exe).lower()
+        if real_exe in proc_exes or base in proc_exes or base in proc_comms:
+            running = True
+    # Check 3: Exact slug match in process comm
+    elif slug and slug.lower() in proc_comms:
+        running = True
+
+    games.append({
+        "id": gid,
+        "name": r["name"],
+        "slug": slug,
+        "runner": r["runner"] or "lutris",
+        "playtime": float(r["playtime"] or 0),
+        "lastplayed": int(r["lastplayed"] or 0),
+        "cover": find_art(slug),
+        "exe": os.path.basename(real_exe) if real_exe else slug,
+        "running": running,
+    })
+
+# --- Track Playtime History ---
+today = datetime.date.today()
+today_str = today.isoformat()
+
+with open(hist_path, "a+") as hf:
+    fcntl.flock(hf, fcntl.LOCK_EX)
+    hf.seek(0)
+    raw = hf.read().strip()
+    try:
+        hist = json.loads(raw) if raw else {}
+    except json.JSONDecodeError:
+        hist = {}
+
+    last_seen = hist.setdefault("last_seen", {})
+    daily = hist.setdefault("daily", {})
+    best_session = float(hist.get("best_session", 0.0))
+
+    changed = False
+    for g in games:
+        str_gid = str(g["id"])
+        cur = g["playtime"]
+        if str_gid not in last_seen:
+            last_seen[str_gid] = cur
+            changed = True
+        elif cur > last_seen[str_gid] + 1e-6:
+            delta = cur - last_seen[str_gid]
+            last_seen[str_gid] = cur
+            day_map = daily.setdefault(today_str, {})
+            day_map[str_gid] = float(day_map.get(str_gid, 0.0)) + delta
+            if delta > best_session:
+                best_session = delta
+            changed = True
+        elif cur < last_seen[str_gid]:
+            last_seen[str_gid] = cur
+            changed = True
+
+    hist["best_session"] = best_session
+    if changed or not raw:
+        hf.seek(0)
+        hf.truncate()
+        json.dump(hist, hf)
+
+days = []
+week_hours = 0.0
+for offset in range(6, -1, -1):
+    d = today - datetime.timedelta(days=offset)
+    ds = d.isoformat()
+    h = sum(daily.get(ds, {}).values())
+    week_hours += h
+    days.append({"label": d.strftime("%a"), "date": ds, "hours": h})
+
+today_hours = days[-1]["hours"] if days else 0.0
+total_hours = sum(g["playtime"] for g in games)
+
+runner_map = {}
+for g in games:
+    runner_map[g["runner"]] = runner_map.get(g["runner"], 0.0) + g["playtime"]
+runners = [{"name": k, "hours": v} for k, v in sorted(runner_map.items(), key=lambda x: -x[1])]
+
+print(json.dumps({
+    "games": games,
+    "stats": {
+        "total_hours": total_hours,
+        "today_hours": today_hours,
+        "week_hours": week_hours,
+        "best_session": best_session,
+        "days": days,
+        "runners": runners,
+    }
+}))

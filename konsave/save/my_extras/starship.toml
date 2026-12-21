@@ -1,0 +1,76 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+[─ ](fg:#f5b6c2)$directory$fill$time[─](fg:#f9d0fb)
+$os$git_branch$git_status$rust$nodejs$deno$python$character"""
+
+palette = 'starship_theme'
+
+[palettes.starship_theme]
+color_bg = '#10090b'
+color_os = '#f5b6c2'
+color_dir = '#e4bdc3'
+color_git = '#ffe7fd'
+color_lang = '#fbbbc7'
+color_time = '#f9d0fb'
+color_error = '#f7726d'
+
+[os]
+disabled = false
+style = "bold fg:#f5b6c2"
+format = '[󰝨 ]($style)'
+
+[directory]
+disabled = false
+style = "bold fg:#e4bdc3"
+format = '[󰉋 $path]($style) '
+truncation_length = 3
+
+[fill]
+symbol = "─"
+style = "fg:#837174"
+
+[time]
+disabled = false
+time_format = "%R"
+style = "fg:#f9d0fb"
+format = '[󰥔 $time]($style) '
+
+[git_branch]
+disabled = false
+symbol = " "
+style = "bold fg:#ffe7fd"
+format = '[$symbol$branch]($style) '
+
+[git_status]
+disabled = false
+style = "bold fg:#ffe7fd"
+format = '([$all_status$ahead_behind]($style) )'
+
+[rust]
+disabled = false
+symbol = " "
+style = "bold fg:#fbbbc7"
+format = '[$symbol$version]($style) '
+
+[nodejs]
+disabled = false
+symbol = " "
+style = "bold fg:#fbbbc7"
+format = '[$symbol$version]($style) '
+
+[deno]
+disabled = false
+symbol = " "
+style = "bold fg:#fbbbc7"
+format = '[$symbol$version]($style) '
+
+[python]
+disabled = false
+symbol = " "
+style = "bold fg:#fbbbc7"
+format = '[$symbol$version]($style) '
+
+[character]
+success_symbol = "[❯❯](#fbbbc7)"
+error_symbol = "[❯❯](#f7726d)"

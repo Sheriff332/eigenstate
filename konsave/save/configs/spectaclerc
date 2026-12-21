@@ -1,0 +1,12 @@
+[General]
+clipboardGroup=PostScreenshotCopyImage
+
+[GuiConfig]
+quitAfterSaveCopyExport=true
+videoRecordSystemAudio=true
+
+[ImageSave]
+translatedScreenshotsFolder=Screenshots
+
+[VideoSave]
+translatedScreencastsFolder=Screencasts

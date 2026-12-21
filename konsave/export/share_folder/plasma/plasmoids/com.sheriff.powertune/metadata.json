@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "sheriff" }],
+        "Category": "System Information",
+        "Description": "Power budget slider, refresh rate, and gaming toggle",
+        "Icon": "preferences-system-power",
+        "Id": "com.sheriff.powertune",
+        "Name": "Powertune Control",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,9 @@
+[sie][Equalizer#0#left]
+band14Gain=-2.5
+band23Gain=2
+band9Gain=2.5
+
+[sie][Equalizer#0#right]
+band14Gain=-2.5
+band23Gain=2
+band9Gain=2.5

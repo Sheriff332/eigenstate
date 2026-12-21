@@ -1,0 +1,19 @@
+[ButtonRebinds][Mouse]
+ExtraButton1=Key,Meta+Left
+ExtraButton2=Key,Meta+Right
+
+[Libinput][12538][1024][USB Optical Mouse ]
+LeftHanded=false
+MiddleButtonEmulation=false
+PointerAcceleration=0.800
+PointerAccelerationProfile=1
+
+[Libinput][1267][12736][ASUE120B:00 04F3:31C0 Mouse]
+PointerAccelerationProfile=1
+
+[Libinput][1267][12736][ASUE120B:00 04F3:31C0 Touchpad]
+DisableEventsOnExternalMouse=true
+Enabled=true
+
+[Mouse]
+cursorTheme=Bibata-Modern-Ice

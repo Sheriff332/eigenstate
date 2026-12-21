@@ -1,0 +1,10 @@
+[AC][Display]
+TurnOffDisplayIdleTimeoutSec=-1
+TurnOffDisplayWhenIdle=false
+
+[AC][SuspendAndShutdown]
+AutoSuspendAction=0
+
+[Activities][edea015f-54ba-4f8e-9527-bf16afdcdb7b]
+InhibitScreenManagement=false
+InhibitSuspend=false

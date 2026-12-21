@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "sheriff" }],
+        "Category": "System Information",
+        "Description": "Launch installed Lutris games directly from desktop",
+        "Icon": "applications-games",
+        "Id": "com.sheriff.gamelibrary",
+        "Name": "Lutris Game Launcher",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

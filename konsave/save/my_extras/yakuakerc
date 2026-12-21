@@ -1,0 +1,18 @@
+[Appearance]
+HideSkinBorders=true
+Skin=transparent-tabs
+SkinInstalledWithKns=true
+Translucency=true
+
+[Desktop Entry]
+DefaultProfile=yakuake.profile
+
+[Dialogs]
+FirstRun=false
+
+[KonsoleWindow]
+EnableSecuritySensitiveDBusAPI=true
+
+[Window]
+Height=70
+Width=80

@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "sheriff" }],
+        "Category": "System Information",
+        "Description": "Playtime and recent session stats from Lutris",
+        "Icon": "view-statistics",
+        "Id": "com.sheriff.gamestats",
+        "Name": "Lutris Game Stats",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,186 @@
+[ColorEffects:Disabled]
+ChangeSelectionColor=
+Color=#211719
+ColorAmount=0.5
+ColorEffect=3
+ContrastAmount=0
+ContrastEffect=0
+Enable=
+IntensityAmount=0
+IntensityEffect=0
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=true
+Color=#000000
+ColorAmount=0.025
+ColorEffect=0
+ContrastAmount=0.1
+ContrastEffect=0
+Enable=true
+IntensityAmount=0
+IntensityEffect=0
+
+[Colors:Button]
+BackgroundAlternate=152,78,95
+BackgroundNormal=#281d1f
+DecorationFocus=200,100,123
+DecorationHover=200,100,123
+ForegroundActive=200,100,123
+ForegroundInactive=#837174
+ForegroundLink=229,197,202
+ForegroundNegative=#FF6E85
+ForegroundNeutral=#FF734A
+ForegroundNormal=#f7e0e3
+ForegroundPositive=#64B046
+ForegroundVisited=#D97DCF
+
+[Colors:Complementary]
+BackgroundAlternate=#10090b
+BackgroundNormal=#211719
+DecorationFocus=200,100,123
+DecorationHover=200,100,123
+ForegroundActive=200,100,123
+ForegroundInactive=#837174
+ForegroundLink=229,197,202
+ForegroundNegative=#FF6E85
+ForegroundNeutral=#FF734A
+ForegroundNormal=#bba6a9
+ForegroundPositive=#64B046
+ForegroundVisited=#D97DCF
+
+[Colors:Header]
+BackgroundAlternate=#211719
+BackgroundNormal=#211719
+DecorationFocus=200,100,123
+DecorationHover=200,100,123
+ForegroundActive=200,100,123
+ForegroundInactive=#837174
+ForegroundLink=229,197,202
+ForegroundNegative=#FF6E85
+ForegroundNeutral=#FF734A
+ForegroundNormal=#bba6a9
+ForegroundPositive=#64B046
+ForegroundVisited=#D97DCF
+
+[Colors:Header][Inactive]
+BackgroundAlternate=#2d2023
+BackgroundNormal=#211719
+DecorationFocus=#f5b6c2
+DecorationHover=#f5b6c2
+ForegroundActive=#6F9FE7
+ForegroundInactive=#837174
+ForegroundLink=#6F9FE7
+ForegroundNegative=#FF6E85
+ForegroundNeutral=#FF734A
+ForegroundNormal=#bba6a9
+ForegroundPositive=#64B046
+ForegroundVisited=#D97DCF
+
+[Colors:Selection]
+BackgroundAlternate=144,72,89
+BackgroundNormal=144,72,89
+DecorationFocus=200,100,123
+DecorationHover=200,100,123
+ForegroundActive=200,100,123
+ForegroundInactive=255,255,255
+ForegroundLink=147,72,90
+ForegroundNegative=#910231
+ForegroundNeutral=#A32B02
+ForegroundNormal=255,255,255
+ForegroundPositive=#29720A
+ForegroundVisited=#752471
+
+[Colors:Tooltip]
+BackgroundAlternate=#2d2023
+BackgroundNormal=#211719
+DecorationFocus=200,100,123
+DecorationHover=200,100,123
+ForegroundActive=200,100,123
+ForegroundInactive=#837174
+ForegroundLink=229,197,202
+ForegroundNegative=#FF6E85
+ForegroundNeutral=#FF734A
+ForegroundNormal=#f7e0e3
+ForegroundPositive=#64B046
+ForegroundVisited=#D97DCF
+
+[Colors:View]
+BackgroundAlternate=#211719
+BackgroundNormal=#10090b
+DecorationFocus=200,100,123
+DecorationHover=200,100,123
+ForegroundActive=200,100,123
+ForegroundInactive=#837174
+ForegroundLink=200,100,123
+ForegroundNegative=#FF6E85
+ForegroundNeutral=#FF734A
+ForegroundNormal=#f7e0e3
+ForegroundPositive=#64B046
+ForegroundVisited=#D97DCF
+
+[Colors:Window]
+BackgroundAlternate=#2d2023
+BackgroundNormal=#211719
+DecorationFocus=200,100,123
+DecorationHover=200,100,123
+ForegroundActive=200,100,123
+ForegroundInactive=#837174
+ForegroundLink=229,197,202
+ForegroundNegative=#FF6E85
+ForegroundNeutral=#FF734A
+ForegroundNormal=#bba6a9
+ForegroundPositive=#64B046
+ForegroundVisited=#D97DCF
+
+[General]
+AccentColor=200,100,123
+BrowserApplication=helium.desktop
+ColorScheme=MaterialYouDark
+ColorSchemeHash=52150a4abd1534159c0b8738c58f11769a3fed37
+XftAntialias=true
+XftHintStyle=hintslight
+XftSubPixel=none
+accentColorFromWallpaper=true
+fixed=Fira Code,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
+
+[Icons]
+Theme=breeze-dark
+
+[KDE]
+AnimationDurationFactor=0.5
+LookAndFeelPackage=org.kde.breezedark.desktop
+contrast=4
+frameContrast=0.2
+widgetStyle=Darkly
+
+[KFileDialog Settings]
+Allow Expansion=false
+Automatically select filename extension=true
+Breadcrumb Navigation=false
+Decoration position=2
+Show Full Path=false
+Show Inline Previews=true
+Show Preview=false
+Show Speedbar=true
+Show hidden files=true
+Sort by=Name
+Sort directories first=true
+Sort hidden files last=false
+Sort reversed=true
+Speedbar Width=140
+View Style=DetailTree
+
+[KShortcutsDialog Settings]
+Dialog Size=600,480
+
+[Shortcuts]
+Back=Back
+Forward=Forward
+
+[WM]
+activeBackground=45,32,35
+activeBlend=252,252,252
+activeForeground=247,224,227
+inactiveBackground=77,50,55
+inactiveBlend=161,169,177
+inactiveForeground=220,182,188

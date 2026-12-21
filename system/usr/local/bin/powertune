@@ -1,0 +1,127 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+STATE_DIR="/run/powertune"
+STATE_VAL="$STATE_DIR/pct"
+STATE_GAME="$STATE_DIR/game"
+INHIBIT_PID="$STATE_DIR/inhibit.pid"
+
+set_epp() {
+    local epp="$1"
+    for f in /sys/devices/system/cpu/cpufreq/policy*/energy_performance_preference; do
+        [[ -w "$f" ]] && printf '%s\n' "$epp" > "$f" 2>/dev/null || true
+    done
+}
+
+apply_pct() {
+    local pct="$1"
+    (( pct >= 0 && pct <= 100 )) || { echo "pct must be 0..100" >&2; exit 2; }
+
+    local stapm=$(( (10 + pct * 22 / 100) * 1000 ))
+    local slow=$stapm
+    local fast=$(( (14 + pct * 31 / 100) * 1000 ))
+    local tctl=$(( 70 + pct * 15 / 100 ))
+
+    local profile="Quiet" epp="power"
+    if (( pct >= 67 )); then
+        profile="Performance"; epp="performance"
+    elif (( pct >= 34 )); then
+        profile="Balanced"; epp="balance_performance"
+    fi
+
+    # Keep performance EPP if Game Boost is currently ON
+    [[ "$(cat "$STATE_GAME" 2>/dev/null || echo 0)" == "1" ]] && epp="performance"
+
+    local cur_prof
+    cur_prof=$(asusctl profile get 2>/dev/null | awk '/Active profile/{print $NF}' || true)
+    if [[ "$cur_prof" != "$profile" ]]; then
+        asusctl profile set "$profile" >/dev/null
+    fi
+
+    set_epp "$epp"
+    ryzenadj --fast-limit="$fast" --slow-limit="$slow" \
+             --stapm-limit="$stapm" --slow-time=5 --tctl-temp="$tctl" >/dev/null
+
+    mkdir -p "$STATE_DIR"
+    printf '%s\n' "$pct" > "$STATE_VAL"
+    echo "${pct}% | ${profile} (${epp}) | $((stapm/1000))W (burst $((fast/1000))W) | ${tctl}C"
+}
+
+toggle_game() {
+    local mode="${1:-}"
+    mkdir -p "$STATE_DIR"
+    if [[ "$mode" == "on" ]]; then
+        iw dev wlan0 set power_save off 2>/dev/null || true
+        set_epp "performance"
+        if command -v scxctl >/dev/null; then
+            scxctl start --sched lavd --mode gaming >/dev/null 2>&1 || \
+            scxctl switch --sched lavd --mode gaming >/dev/null 2>&1 || true
+        fi
+        # Hold sleep/idle inhibit cleanly while Game Boost is active
+        if [[ ! -f "$INHIBIT_PID" ]] || ! kill -0 "$(cat "$INHIBIT_PID" 2>/dev/null)" 2>/dev/null; then
+            nohup systemd-inhibit --what=idle:sleep --who="Powertune Game Boost" --why="Gaming" sleep infinity >/dev/null 2>&1 &
+            echo $! > "$INHIBIT_PID"
+        fi
+        echo "1" > "$STATE_GAME"
+    elif [[ "$mode" == "off" ]]; then
+        iw dev wlan0 set power_save on 2>/dev/null || true
+        command -v scxctl >/dev/null && scxctl stop >/dev/null 2>&1 || true
+        if [[ -f "$INHIBIT_PID" ]]; then
+            kill "$(cat "$INHIBIT_PID" 2>/dev/null)" 2>/dev/null || true
+            rm -f "$INHIBIT_PID"
+        fi
+        echo "0" > "$STATE_GAME"
+        # Restore EPP matching current slider percentage
+        local cur_pct
+        cur_pct=$(cat "$STATE_VAL" 2>/dev/null || echo 50)
+        if (( cur_pct >= 67 )); then set_epp "performance"
+        elif (( cur_pct >= 34 )); then set_epp "balance_performance"
+        else set_epp "power"; fi
+    else
+        echo "usage: powertune game {on|off}" >&2; exit 2
+    fi
+}
+
+poll_all() {
+    local st_pct st_game pw_raw pw dg hz
+    st_pct=$(cat "$STATE_VAL" 2>/dev/null || echo 50)
+    st_game=$(cat "$STATE_GAME" 2>/dev/null || echo 0)
+
+    pw_raw=$(cat /sys/class/power_supply/BAT*/power_now 2>/dev/null | head -n1 || echo 0)
+    if [[ "$pw_raw" =~ ^[0-9]+$ ]] && (( pw_raw > 0 )); then
+        pw=$(awk -v p="$pw_raw" 'BEGIN { printf "%.1fW", p/1000000 }')
+    else
+        pw=$(cat /sys/class/power_supply/BAT*/status 2>/dev/null | head -n1 || echo "AC")
+        [[ "$pw" == "Not charging" || "$pw" == "Full" ]] && pw="AC"
+    fi
+
+    dg=$(cat /sys/bus/pci/devices/0000:01:00.0/power/runtime_status 2>/dev/null || echo "?")
+    [[ "$dg" == "suspended" ]] && dg="sleep"
+
+    hz=$(kscreen-doctor -o 2>/dev/null | grep -oE '@[0-9]+(\.[0-9]+)?\*' | head -n1 | tr -d '@*')
+    hz=${hz%%.*}
+
+    printf '%s|%s|%s|%s|%s\n' "$st_pct" "$st_game" "$pw" "$dg" "${hz:-60}"
+}
+
+case "${1:-}" in
+    eco)      [[ $(id -u) -eq 0 ]] || exit 1; apply_pct 25 ;;
+    balanced) [[ $(id -u) -eq 0 ]] || exit 1; apply_pct 65 ;;
+    perf)     [[ $(id -u) -eq 0 ]] || exit 1; apply_pct 92 ;;
+    game)     [[ $(id -u) -eq 0 ]] || exit 1; toggle_game "${2:-}" ;;
+    --poll)   poll_all ;;
+    --verify)
+        asusctl profile get
+        printf 'acpi:   %s\n' "$(cat /sys/firmware/acpi/platform_profile)"
+        printf 'epp:    %s\n' "$(cat /sys/devices/system/cpu/cpufreq/policy0/energy_performance_preference)"
+        command -v scxctl >/dev/null && printf 'scx:    %s\n' "$(scxctl get 2>/dev/null || echo none)"
+        [[ $(id -u) -eq 0 ]] && ryzenadj -i | grep -Ei 'PPT LIMIT (FAST|SLOW)|PPT VALUE SLOW|THM (LIMIT|VALUE) CORE' || echo "Run with sudo for PPT table"
+        ;;
+    *)
+        if [[ "${1:-}" =~ ^[0-9]+$ ]]; then
+            [[ $(id -u) -eq 0 ]] || exit 1; apply_pct "$1"
+        else
+            echo "usage: powertune {0..100|eco|balanced|perf|game on|game off|--poll|--verify}" >&2; exit 2
+        fi
+        ;;
+esac

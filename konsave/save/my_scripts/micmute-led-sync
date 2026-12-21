@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+sync_led() {
+    if wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q 'MUTED'; then
+        brightnessctl -q -d 'platform::micmute' set 1
+    else
+        brightnessctl -q -d 'platform::micmute' set 0
+    fi
+}
+
+# Sync once on startup
+sync_led
+
+# React instantly whenever PipeWire audio source state changes
+pactl subscribe | grep --line-buffered "Event 'change' on source" | while read -r _; do
+    sync_led
+done

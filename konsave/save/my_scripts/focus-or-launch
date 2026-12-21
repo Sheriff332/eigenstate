@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+CLASS="$1"
+CMD="$2"
+
+RES=$(kdotool kwinscript --inline '
+    var target = "'"$CLASS"'".toLowerCase();
+    var curAct = workspace.currentActivity;
+    var windows = workspace.stackingOrder ? workspace.stackingOrder.slice().reverse() : workspace.windowList();
+    var found = false;
+
+    for (var i = 0; i < windows.length; i++) {
+        var w = windows[i];
+        if (!w.normalWindow) continue;
+
+        var cls = (w.resourceClass || "").toLowerCase();
+        var name = (w.desktopFileName || "").toLowerCase();
+
+        // Match window class or desktop app name
+        if (cls === target || cls.indexOf(target) !== -1 || name.indexOf(target) !== -1) {
+            // Check if window is on the CURRENT activity or on ALL activities
+            var onCurAct = (!w.activities || w.activities.length === 0 || w.activities.indexOf(curAct) !== -1);
+            if (onCurAct) {
+                if (w.minimized) w.minimized = false;
+                workspace.activeWindow = w;
+                found = true;
+                break;
+            }
+        }
+    }
+    output_result(found ? "FOUND" : "NOT_FOUND");
+')
+
+if [ "$RES" != "FOUND" ]; then
+    "$CMD" &
+fi

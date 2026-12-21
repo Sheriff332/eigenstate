@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = alsa-card-profiles
+
+[Action]
+Description = Keeping laptop speakers selectable while headphones are plugged in...
+When = PostTransaction
+Exec = /usr/bin/sed -i '/\[Jack Headphone\]/,/^$/ s/state.plugged = no/state.plugged = unknown/' /usr/share/alsa-card-profile/mixer/paths/analog-output-speaker.conf

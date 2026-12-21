@@ -1,0 +1,11 @@
+[9b9c142f-3bdd-46b5-b351-361cccb6d479]
+Description=yakuake everywhere
+activity=00000000-0000-0000-0000-000000000000
+activityrule=2
+desktops=\\0
+desktopsrule=2
+wmclass=org.kde.yakuake
+wmclassmatch=1
+
+[General]
+Order=9b9c142f-3bdd-46b5-b351-361cccb6d479
