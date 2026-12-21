@@ -3,6 +3,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")" && pwd)"
 NAME="eigenstate"
 
+konsave -r "$NAME" 2>/dev/null || true
 konsave -s "$NAME" -f
 konsave -e "$NAME" -f -d "$REPO"
 rm -rf "$REPO/konsave" && mkdir -p "$REPO/konsave"

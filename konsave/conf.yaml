@@ -73,10 +73,8 @@ save:
             - plasma-systemmonitorrc
             - spectaclerc
             - plasmanotifyrc
-            - plasma-localerc
             - plasma_calendar_holiday_regions
             - xdg-desktop-portal-kderc
-            - kwinoutputconfig.json
 
     app_layouts:
         location: "$HOME/.local/share/kxmlgui5"
