@@ -2,6 +2,9 @@
 Autolock=false
 Timeout=0
 
+[Greeter]
+WallpaperPlugin=org.kde.potd
+
 [Greeter][Wallpaper][org.kde.image][General]
 Image=file:///usr/share/wallpapers/cachyos-wallpapers/wave2.png
 PreviewImage=file:///usr/share/wallpapers/cachyos-wallpapers/wave2.png

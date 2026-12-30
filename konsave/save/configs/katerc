@@ -150,7 +150,7 @@ sortRole=0
 viewShade=67,67,105
 
 [lspclient]
-AllowedServerCommandLines=/usr/lib/rustup/bin/rust-analyzer
+AllowedServerCommandLines=/usr/bin/clangd -log=error --background-index --limit-results=500 --completion-style=bundled,/usr/lib/rustup/bin/rust-analyzer
 AutoHover=true
 AutoImport=true
 BlockedServerCommandLines=

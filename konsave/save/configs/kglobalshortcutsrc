@@ -99,6 +99,8 @@ column-move-to-next-desktop=Meta+Ctrl+U\tMeta+Ctrl+PgDown,Meta+Ctrl+U\tMeta+Ctrl
 column-move-to-next-desktop-no-focus=none,none,Desktop: move column to next\\, stay on this one
 column-move-to-previous-desktop=Meta+Ctrl+I\tMeta+Ctrl+PgUp,Meta+Ctrl+I\tMeta+Ctrl+PgUp,Desktop: move column to previous
 column-move-to-previous-desktop-no-focus=none,none,Desktop: move column to previous\\, stay on this one
+column-toggle-pin-end=none,none,Column: pin to the right edge
+column-toggle-pin-start=none,none,Column: pin to the left edge
 column-toggle-tabbed=none,Meta+W,Column: toggle tabbed
 column-width-decrease=Meta+-,Meta+-,Width: decrease
 column-width-expand=Meta+Ctrl+F,Meta+Ctrl+F,Width: expand to available space
@@ -122,6 +124,7 @@ column-width-set-9=none,none,Width: preset 9 (the "Widths to set" list in Kiri's
 columns-squeeze-left=none,none,Scroll: squeeze left column onto screen
 columns-squeeze-right=none,none,Scroll: squeeze right column onto screen
 columns-width-equalize=none,none,Width: equalize visible columns
+columns-width-fit-visible-proportional=none,none,Width: fit visible columns\\, keep proportions
 cycle-preset-widths=Meta+R,Meta+R,Width: next preset
 cycle-preset-widths-reverse=Meta+Shift+R,Meta+Shift+R,Width: previous preset
 desktop-1=Meta+1,Meta+1,Desktop: go to 1
@@ -175,7 +178,7 @@ focus-monitor-down=Meta+Shift+J\tMeta+Shift+Down,Meta+Shift+J\tMeta+Shift+Down,S
 focus-monitor-left=Meta+Shift+H\tMeta+Shift+Left,Meta+Shift+H\tMeta+Shift+Left,Screen: focus left
 focus-monitor-next=none,none,Screen: focus next
 focus-monitor-previous=none,none,Screen: focus previous
-focus-monitor-right=Meta+Shift+L\tMeta+Shift+Right,Meta+Shift+L\tMeta+Shift+Right,Screen: focus right
+focus-monitor-right=Meta+Shift+Right,Meta+Shift+L\tMeta+Shift+Right,Screen: focus right
 focus-monitor-up=Meta+Shift+K\tMeta+Shift+Up,Meta+Shift+K\tMeta+Shift+Up,Screen: focus up
 focus-next=none,none,Focus: next window
 focus-output-at-pointer=none,none,Kiri internal: a click on an output focuses it (don't bind)
@@ -276,6 +279,8 @@ window-consume-or-expel-left=Meta+[,Meta+[,Move: consume or expel window left
 window-consume-or-expel-right=Meta+],Meta+],Move: consume or expel window right
 window-drag-toggle-floating=none,none,Kiri internal: toggle floating while dragging (don't bind)
 window-expel-from-column=none,Meta+.,Move: expel window from column
+window-focus-next-mark=none,none,Focus: next marked window
+window-focus-previous-mark=none,none,Focus: previous marked window
 window-height-cycle-presets=Meta+Ctrl+Shift+R,Meta+Ctrl+Shift+R,Height: next preset
 window-height-cycle-presets-reverse=none,none,Height: previous preset
 window-height-decrease=Meta+_\tMeta+Shift+-,Meta+_\tMeta+Shift+-,Height: decrease
@@ -386,6 +391,7 @@ window-tile-right=none,none,Window: tile to the right half
 window-tile-up=none,none,Window: tile to the full width
 window-toggle-floating=Meta+Shift+V,Meta+V,Window: toggle floating
 window-toggle-fullscreen=Meta+Shift+F,Meta+Shift+F,Window: toggle full-screen
+window-toggle-mark=none,none,Window: toggle mark
 window-toggle-rule-opacity=none,none,Window: toggle rule opacity
 window-toggle-windowed-fullscreen=Meta+Ctrl+Shift+F,Meta+Ctrl+Shift+F,Window: toggle windowed full-screen
 window-unset-fullscreen=none,none,Window: unset full-screen (also windowed full-screen)
@@ -406,7 +412,7 @@ push_to_talk=none,none,Push to talk
 
 [ksmserver]
 Halt Without Confirmation=none,none,Shut Down Without Confirmation
-Lock Session=Screensaver,Screensaver\tMeta+L,Lock Session
+Lock Session=Meta+Shift+L,Screensaver\tMeta+L,Lock Session
 Log Out=Ctrl+Alt+Del\tMeta+L,Ctrl+Alt+Del,Show Logout Screen
 Log Out Without Confirmation=none,none,Log Out Without Confirmation
 LogOut=none,none,Log Out
@@ -596,33 +602,33 @@ view_zoom_in=Meta++\tMeta+=,Meta++\tMeta+=,Zoom In
 view_zoom_out=Meta+-,Meta+-,Zoom Out
 
 [kwin][$InverseAction]
-Cycle Overview=Cycle Overview Opposite
-Decrease Opacity=Increase Opacity
+Cycle Overview Opposite=Cycle Overview
+Increase Opacity=Decrease Opacity
 MoveZoomLeft=MoveZoomRight
 MoveZoomUp=MoveZoomDown
-Switch One Desktop Down=Switch One Desktop Up
+Switch One Desktop Up=Switch One Desktop Down
 Switch One Desktop to the Left=Switch One Desktop to the Right
 Switch Window Down=Switch Window Up
-Switch Window Left=Switch Window Right
+Switch Window Right=Switch Window Left
 Switch to Next Desktop=Switch to Previous Desktop
 Switch to Next Screen=Switch to Previous Screen
-Switch to Screen Above=Switch to Screen Below
-Switch to Screen to the Right=Switch to Screen to the Left
-Walk Through Windows (Reverse)=Walk Through Windows
-Walk Through Windows Alternative=Walk Through Windows Alternative (Reverse)
-Walk Through Windows of Current Application (Reverse)=Walk Through Windows of Current Application
-Walk Through Windows of Current Application Alternative=Walk Through Windows of Current Application Alternative (Reverse)
+Switch to Screen Below=Switch to Screen Above
+Switch to Screen to the Left=Switch to Screen to the Right
+Walk Through Windows=Walk Through Windows (Reverse)
+Walk Through Windows Alternative (Reverse)=Walk Through Windows Alternative
+Walk Through Windows of Current Application=Walk Through Windows of Current Application (Reverse)
+Walk Through Windows of Current Application Alternative (Reverse)=Walk Through Windows of Current Application Alternative
+Window Grow Vertical=Window Shrink Vertical
 Window Lower=Window Raise
-Window One Desktop Up=Window One Desktop Down
+Window One Desktop Down=Window One Desktop Up
 Window One Desktop to the Left=Window One Desktop to the Right
 Window One Screen Up=Window One Screen Down
 Window One Screen to the Left=Window One Screen to the Right
 Window Pack Left=Window Pack Right
 Window Pack Up=Window Pack Down
 Window Shrink Horizontal=Window Grow Horizontal
-Window Shrink Vertical=Window Grow Vertical
-Window to Next Desktop=Window to Previous Desktop
 Window to Next Screen=Window to Previous Screen
+Window to Previous Desktop=Window to Next Desktop
 view_zoom_out=view_zoom_in
 
 [mediacontrol]
@@ -703,11 +709,11 @@ switch to next activity=none,none,Switch to Next Activity
 switch to previous activity=none,none,Switch to Previous Activity
 toggle do not disturb=none,none,Toggle do not disturb
 
+[services][com.metrolist.desktop.desktop]
+_launch=Meta+M
+
 [services][net.local.focus-or-launch.desktop]
 _launch=Meta+B
-
-[services][net.local.gtk-launch.desktop]
-_launch=Meta+M
 
 [services][org.kde.konsole.desktop]
 _launch=Ctrl+Alt+T\tMeta+C

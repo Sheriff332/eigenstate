@@ -163,10 +163,10 @@ Show Inline Previews=true
 Show Preview=false
 Show Speedbar=true
 Show hidden files=true
-Sort by=Name
+Sort by=Date
 Sort directories first=true
 Sort hidden files last=false
-Sort reversed=true
+Sort reversed=false
 Speedbar Width=140
 View Style=DetailTree
 
@@ -184,3 +184,4 @@ activeForeground=247,224,227
 inactiveBackground=77,50,55
 inactiveBlend=161,169,177
 inactiveForeground=220,182,188
+
