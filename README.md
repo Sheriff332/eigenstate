@@ -45,7 +45,6 @@ Log out and back in so Plasma/KWin reload everything cleanly.
 
 > [!WARNING]
 > - **`/home/sheriff` paths:** Some configs/applets (like wallpaper paths in `plasma-org.kde.plasma.desktop-appletsrc`) reference `/home/sheriff`. Update them to your own `$HOME` after importing.
-> - **`kwinoutputconfig.json`:** Contains my laptop's display layout, scaling, VRR, and refresh rate. Remove/skip it if your monitor setup breaks or looks weird.
 > - **System-wide assets:** Themes, cursors, or fonts installed via `pacman` into `/usr/share/` aren't bundled—install those packages separately.
 
 ---
